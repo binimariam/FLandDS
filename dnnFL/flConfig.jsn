@@ -1,0 +1,42 @@
+{
+  "federated_learning": {
+    "device_id": 0,
+    "num_devices": 3,
+    "server_ip": "fl-server",
+    "server_port": 8080,
+    "communication_rounds": 10,
+    "local_epochs": 3,
+    "aggregation_method": "fedavg"
+  },
+  "devices": [
+    {
+      "device_id": 1,
+      "ip": "fl-client-1",
+      "port": 8081,
+      "data_percentage": 0.4,
+      "latency_ms": 100,
+      "has_gpu": false
+    },
+    {
+      "device_id": 2,
+      "ip": "fl-client-2",
+      "port": 8082,
+      "data_percentage": 0.35,
+      "latency_ms": 150,
+      "has_gpu": false
+    },
+    {
+      "device_id": 3,
+      "ip": "fl-client-3",
+      "port": 8083,
+      "data_percentage": 0.25,
+      "latency_ms": 200,
+      "has_gpu": true
+    }
+  ],
+  "model_sharing": {
+    "compression": true,
+    "encryption": false,
+    "timeout_seconds": 300
+  }
+}

@@ -1,0 +1,119 @@
+services:
+  fl-server:
+    image: fl-server:latest
+    container_name: fl-server
+    ports:
+    - 8080:8080
+    volumes:
+    - ./output:/app/output
+    - ../../dataset:/app/dataset
+    environment:
+    - PYTHONUNBUFFERED=1
+    - NUM_DEVICES=3
+    - COMMUNICATION_ROUNDS=10
+    - LOCAL_EPOCHS=3
+    networks:
+    - fl-net
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:8080/status
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    command: python flServer.py 
+
+  fl-client-1:
+    tty: true
+    image: fl-client:latest
+    container_name: flC1
+    # depends_on:
+    #   fl-server:
+    #     condition: service_healthy
+    volumes:
+    - ./output/cl01:/app/output
+    - ../../datasetsFL/dataset01:/app/dataset01
+
+    environment:
+    - PYTHONUNBUFFERED=1
+    - CLIENT_ID=1
+    - DEVICE_ID=0
+    - SERVER_IP=fl-server
+    - SERVER_PORT=8080
+    - DATA_PERCENTAGE=0.4
+    - LOCAL_EPOCHS=3
+    - LATENCY_MS=100
+    - CUDA_VISIBLE_DEVICES=""
+    
+    command: python demoFL.py 1
+    networks:
+    - fl-net
+    ports:
+    - 8081:8081
+  
+  # fl-client-2:
+  #   image: fl-client:latest
+  #   container_name: fl-client-2
+  #   depends_on:
+  #     fl-server:
+  #       condition: service_healthy
+  #   volumes:
+  #   - ./output:/app/output
+  #   - ../../datasetsFL/dataset02:/app/dataset
+  #   environment:
+  #   - PYTHONUNBUFFERED=1
+  #   - CLIENT_ID=2
+  #   - DEVICE_ID=1
+  #   - SERVER_IP=fl-server
+  #   - SERVER_PORT=8080
+  #   - DATA_PERCENTAGE=0.35
+  #   - LOCAL_EPOCHS=3
+  #   - LATENCY_MS=150
+  #   - CUDA_VISIBLE_DEVICES=""
+  #   command: python demoFL.py 2
+  #   networks:
+  #   - fl-net
+  #   ports:
+  #   - 8082:8082
+
+  # fl-client-3:
+  #   image: fl-client:latest
+  #   container_name: fl-client-3
+  #   depends_on:
+  #     fl-server:
+  #       condition: service_healthy
+  #   volumes:
+  #   - ./output:/app/output
+  #   - ../../datasetsFL/dataset03:/app/dataset
+  #   environment:
+  #   - PYTHONUNBUFFERED=1
+  #   - CLIENT_ID=3
+  #   - DEVICE_ID=2
+  #   - SERVER_IP=fl-server
+  #   - SERVER_PORT=8080
+  #   - DATA_PERCENTAGE=0.25
+  #   - LOCAL_EPOCHS=3
+  #   - LATENCY_MS=200
+  #   - CUDA_VISIBLE_DEVICES=0
+  #   command: python demoFL.py 3
+  #   networks:
+  #   - fl-net
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #         - driver: nvidia
+  #           count: 1
+  #           capabilities:
+  #           - gpu
+  #   ports:
+  #   - 8083:8083
+
+
+networks:
+  fl-net:
+    driver: bridge
+

@@ -1,0 +1,35 @@
+{
+  "paths": {
+    "base_path": "/app/dataset01/",
+    "output_path": "/app/output",
+    "images_subdir": "image",
+    "masks_subdir": "mask"
+  },
+  "model": {
+    "name": "unet",
+    "input_shape": [256, 256, 3],
+    "optimizer": "adam",
+    "loss": "binary_crossentropy",
+    "metrics": ["accuracy"]
+  },
+  "training": {
+    "batch_size": 16,
+    "epochs": 30,
+    "train_split": 0.7,
+    "val_split": 0.2,
+    "test_split": 0.1,
+    "early_stopping_patience": 5,
+    "shuffle_buffer": 100
+  },
+  "augmentation": {
+    "horizontal_flip_prob": 0.5,
+    "brightness_contrast_prob": 0.2,
+    "gaussian_blur_prob": 0.1,
+    "gauss_noise_prob": 0.1,
+    "gauss_noise_var_limit": [10.0, 50.0]
+  },
+  "prediction": {
+    "threshold": 0.5,
+    "num_samples_to_visualize": 5
+  }
+}
