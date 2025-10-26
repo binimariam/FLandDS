@@ -1,13 +1,10 @@
-# Ia24WiSe FederatedLearning
 
-## 1. Bini Mariam: Analysis of the Communication Overhead for Federated Learning in a Data Space  
-
-Invistigating how data space affect networking overhead in fedrated learning.  
+Investigating how data space affect networking overhead in fedrated learning.  
 
 
 ### objectives: 
 
-- Learn the related research [skills](https://gitlab.uni-koblenz.de/ia/ia_wikis/-/wikis/home)
+- Learn the related research [skills]
 - Learn and study the basics of deep learning, networks overhead, federated learning and data space.
 - Create a simple simulator for data space and fedrated learning. 
   - Find related papers and tools. 
@@ -35,28 +32,6 @@ Invistigating how data space affect networking overhead in fedrated learning.
 - https://flower.ai/docs/framework/tutorial-series-get-started-with-flower-pytorch.html
 
 
-## 2. Priya Yadav: Enforcing data security for federated learning in a data space
-
-Invistigating how data space affect data security in fedrated learning.  
-
-
-### objectives: 
-
-- Learn the related research [skills](https://gitlab.uni-koblenz.de/ia/ia_wikis/-/wikis/home)
-- Learn and study the basics of deep learning, data security, federated learning and data space.
-- Create a simple simulator for data space and fedrated learning. 
-  - Find related papers and tools. 
-- Investigate the data security in fedrated learning.
-  - Find related papers with code.
-- Investigate the data security in fedrated learning when data is stored in a dataspace.
-  - Find related papers. 
-- Thesis and paper writing.
-
-### Resources:
-
-TODOs
-
-
 ## Administratiion:
 
 
@@ -76,5 +51,6 @@ TODOs
 
 - Create a cloud folder and share it with the supervisor
 - Create a tex project  and share it with the supervisor  
+
 
  
